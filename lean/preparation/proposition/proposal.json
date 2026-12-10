@@ -1,0 +1,100 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $k$ and $s$ be positive integers and let $G=\\mathbb{Z}_2\\times\\mathbb{Z}_{2k}$. Then $G$ has an $s$-spanning set of size two if and only if at least one of the following holds.\n\n- $s$ is odd and $k\\le (s^2-1)/2$.\n- $s$ is even and $k\\le (s^2-s)/2$.\n- $s\\equiv 0\\pmod{4}$, $k$ is even, and $(s^2-s)/2<k\\le s^2/2$.\n- $s\\equiv 2\\pmod{4}$, $k\\equiv 2\\pmod{4}$, and $(s^2-s)/2<k\\le s^2/2$.",
+      "id": "statement-en",
+      "lean_fragment": "∀ (k s : ℕ), 0 < k → 0 < s →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $k$ and $s$ be positive integers and let $G=\\mathbb{Z}_2\\times\\mathbb{Z}_{2k}$. Then $G$ has an $s$-spanning set of size two if and only if at least one of the following holds.\n\n- $s$ is odd and $k\\le (s^2-1)/2$.\n- $s$ is even and $k\\le (s^2-s)/2$.\n- $s\\equiv 0\\pmod{4}$, $k$ is even, and $(s^2-s)/2<k\\le s^2/2$.\n- $s\\equiv 2\\pmod{4}$, $k\\equiv 2\\pmod{4}$, and $(s^2-s)/2<k\\le s^2/2$.",
+      "id": "statement-zh",
+      "lean_fragment": "∀ (k s : ℕ), 0 < k → 0 < s →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The group is written additively. A two-element set $\\{a,b\\}$ with $a\\ne b$ is $s$-spanning if, for every $g\\in G$, there exist integers $x,y$ such that $g=xa+yb$ and $|x|+|y|\\le s$. Repeated summands and zero coefficients are allowed.",
+      "id": "assumptions-en",
+      "lean_fragment": "∃ a b : ZMod 2 × ZMod (2 * k), a ≠ b ∧ ∀ g, ∃ x y : ℤ,",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The group is written additively. A two-element set $\\{a,b\\}$ with $a\\ne b$ is $s$-spanning if, for every $g\\in G$, there exist integers $x,y$ such that $g=xa+yb$ and $|x|+|y|\\le s$. Repeated summands and zero coefficients are allowed.",
+      "id": "assumptions-zh",
+      "lean_fragment": "g = x • a + y • b ∧ |x| + |y| ≤ (s : ℤ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $k$ and $s$ be positive integers and let $G=\\mathbb{Z}_2\\times\\mathbb{Z}_{2k}$. Then $G$ has an $s$-spanning set of size two if and only if at least one of the following holds.\n\n- $s$ is odd and $k\\le (s^2-1)/2$.\n- $s$ is even and $k\\le (s^2-s)/2$.\n- $s\\equiv 0\\pmod{4}$, $k$ is even, and $(s^2-s)/2<k\\le s^2/2$.\n- $s\\equiv 2\\pmod{4}$, $k\\equiv 2\\pmod{4}$, and $(s^2-s)/2<k\\le s^2/2$.\n\n## Source or original work\n\nBéla Bajnok and W. Kyle Beatty, On the Diameter of Undirected Cayley Graphs of Finite Abelian Groups, arXiv:2406.04045v1, 6 June 2024. arXiv:2406.04045v1, §4, p. 10 (PDF page 10), Conjecture 4.1.\n\n## Definitions and assumptions\n\nThe group is written additively. A two-element set $\\{a,b\\}$ with $a\\ne b$ is $s$-spanning if, for every $g\\in G$, there exist integers $x,y$ such that $g=xa+yb$ and $|x|+|y|\\le s$. Repeated summands and zero coefficients are allowed.",
+      "id": "lean-equivalence",
+      "lean_fragment": "∀ (k s : ℕ), 0 < k → 0 < s →\n    ((∃ a b : ZMod 2 × ZMod (2 * k), a ≠ b ∧ ∀ g, ∃ x y : ℤ,\n        g = x • a + y • b ∧ |x| + |y| ≤ (s : ℤ)) ↔\n      (Odd s ∧ 2 * k ≤ s ^ 2 - 1) ∨\n      (Even s ∧ 2 * k ≤ s ^ 2 - s) ∨\n      (s % 4 = 0 ∧ Even k ∧ s ^ 2 - s < 2 * k ∧ 2 * k ≤ s ^ 2) ∨\n      (s % 4 = 2 ∧ k % 4 = 2 ∧ s ^ 2 - s < 2 * k ∧ 2 * k ≤ s ^ 2))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-387c99aac805684c2505a1888fda947e063a1163",
+  "reading": {
+    "en": {
+      "contribution": "The submitted target preserves the universal positive k and s quantifiers, the existential pair, every group element, integer coefficients, and all four boundary conditions.",
+      "credit": "Béla Bajnok and W. Kyle Beatty formulate Conjecture 4.1 in arXiv:2406.04045v1, section 4, page 10.",
+      "motivation": "The paper asks for the exact four-regime classification of two-element signed spanning sets in the group Z_2 times Z_{2k}.",
+      "statement": "Let $k$ and $s$ be positive integers and let $G=\\mathbb{Z}_2\\times\\mathbb{Z}_{2k}$. Then $G$ has an $s$-spanning set of size two if and only if at least one of the following holds.\n\n- $s$ is odd and $k\\le (s^2-1)/2$.\n- $s$ is even and $k\\le (s^2-s)/2$.\n- $s\\equiv 0\\pmod{4}$, $k$ is even, and $(s^2-s)/2<k\\le s^2/2$.\n- $s\\equiv 2\\pmod{4}$, $k\\equiv 2\\pmod{4}$, and $(s^2-s)/2<k\\le s^2/2$.",
+      "title": "Bajnok–Beatty Conjecture 4.1 on two-element signed spanning sets"
+    },
+    "zh": {
+      "contribution": "提交目标保留正整数 k、s 的全称量词、二元组存在量词、全群覆盖、整数系数以及四个边界条件。",
+      "credit": "Béla Bajnok 与 W. Kyle Beatty 在 arXiv:2406.04045v1 第 4 节第 10 页提出猜想 4.1。",
+      "motivation": "论文要求精确刻画群 Z_2 与 Z_{2k} 的二元有符号张成集存在的四种算术情形。",
+      "statement": "设 $k$ 和 $s$ 为正整数，令 $G=\\mathbb{Z}_2\\times\\mathbb{Z}_{2k}$。则 $G$ 存在一个恰含两个元素的 $s$-张成集，当且仅当以下条件至少有一条成立。\n\n- $s$ 为奇数，且 $k\\le (s^2-1)/2$。\n- $s$ 为偶数，且 $k\\le (s^2-s)/2$。\n- $s\\equiv 0\\pmod{4}$，$k$ 为偶数，且 $(s^2-s)/2<k\\le s^2/2$。\n- $s\\equiv 2\\pmod{4}$，$k\\equiv 2\\pmod{4}$，且 $(s^2-s)/2<k\\le s^2/2$。",
+      "title": "Bajnok–Beatty 猜想 4.1（二元有符号张成集）"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-001041-32AE-BajnokBeattyOriginalConjecture41",
+  "review_scope": {
+    "boundary_cases": "The strict lower bounds in the third and fourth alternatives and the inclusive upper bounds are retained. Positive s makes s^2-1 and s^2-s nonnegative in the natural-number target.",
+    "correspondence": {
+      "conclusion": "The Lean right side contains odd and even lower regimes plus the two strict upper-strip regimes with inclusive upper bounds.",
+      "correspondence": "The Lean target is the same equivalence after multiplying the paper's half-order inequalities by two, with Nat subtraction guarded by positive s.",
+      "definitions": "The source's signed sum definition is represented by distinct a and b in the product ZMod group and integer coefficients x and y.",
+      "hypotheses": "Both versions quantify over positive natural k and s, and the source's additive group convention and distinctness condition are retained.",
+      "reviewer": "site-review-uuxEDsKjkEzQJOjYRl3b0ElMYQLSzzDfS7rpJpts4eM",
+      "scope": "The review covers the original Conjecture 4.1, its signed-spanning definition, the full Lean target, and the cited upstream theorem.",
+      "source_statement": "The source asks for an if-and-only-if classification of when Z_2 times Z_{2k} has a two-element s-spanning set, with four listed alternatives."
+    },
+    "dependencies": "The source definition on PDF page 4 and Conjecture 4.1 on PDF page 10 are the paper dependencies. The proof cites only the fixed TrureTuring declaration recorded at revision b253d330cf4d798996da941c53ba792e34f46e40.",
+    "domains": "The paper uses positive integers k and s, a finite additively written abelian group, and integer signed coefficients. The target uses ℕ, ZMod 2 × ZMod (2*k), and ℤ exactly for these roles.",
+    "nonvacuity": "For each positive k and s the left side asks for an actual distinct pair and witnesses for every g, while the right side is a concrete disjunction of arithmetic conditions.",
+    "preparer": "site-publication-387c99aac805684c2505a1888fda947e063a1163",
+    "reviewer": "site-review-uuxEDsKjkEzQJOjYRl3b0ElMYQLSzzDfS7rpJpts4eM",
+    "source_sha256": "5265c69ef1889ac6c8a47016f9c210a5e2bd0e551664a88c3e2e02b6a08a36cf",
+    "target_digest": "ad6bf4bf274e19a7d1d495b0d252f3516196d931aca5b133960ce4c8fb800e82"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Béla Bajnok",
+      "W. Kyle Beatty"
+    ],
+    "locator": "arXiv:2406.04045v1, §4, p. 10 (PDF page 10), Conjecture 4.1.",
+    "path": "README.md",
+    "prior_credit": "Béla Bajnok and W. Kyle Beatty formulate Conjecture 4.1 in the pinned preprint. Theorem 4.2 gives the order bound, Theorem 4.3 proves the odd case, and Theorem 4.4 gives existence in the lower even range. The cited TrureTuring declaration proves the full original equivalence.",
+    "revision": "387c99aac805684c2505a1888fda947e063a1163",
+    "sha256": "5265c69ef1889ac6c8a47016f9c210a5e2bd0e551664a88c3e2e02b6a08a36cf"
+  },
+  "source_digest": "5265c69ef1889ac6c8a47016f9c210a5e2bd0e551664a88c3e2e02b6a08a36cf",
+  "sources": {
+    "README.md": {
+      "sha256": "5265c69ef1889ac6c8a47016f9c210a5e2bd0e551664a88c3e2e02b6a08a36cf"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ (k s : ℕ), 0 < k → 0 < s →\n    ((∃ a b : ZMod 2 × ZMod (2 * k), a ≠ b ∧ ∀ g, ∃ x y : ℤ,\n        g = x • a + y • b ∧ |x| + |y| ≤ (s : ℤ)) ↔\n      (Odd s ∧ 2 * k ≤ s ^ 2 - 1) ∨\n      (Even s ∧ 2 * k ≤ s ^ 2 - s) ∨\n      (s % 4 = 0 ∧ Even k ∧ s ^ 2 - s < 2 * k ∧ 2 * k ≤ s ^ 2) ∨\n      (s % 4 = 2 ∧ k % 4 = 2 ∧ s ^ 2 - s < 2 * k ∧ 2 * k ≤ s ^ 2))\n",
+    "state": "preparing",
+    "target_digest": "ad6bf4bf274e19a7d1d495b0d252f3516196d931aca5b133960ce4c8fb800e82"
+  },
+  "target_id": "proposition"
+}
