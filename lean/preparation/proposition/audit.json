@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Both top-strip alternatives retain a strict lower bound and an inclusive upper bound, while the lower regimes retain inclusive bounds.",
+      "clause": "statement-en",
+      "conclusion": "The four English alternatives match Odd s, Even s, s%4=0 with Even k, and s%4=2 with k%4=2, including every inequality.",
+      "definitions": "The source group G=Z_2×Z_{2k} and an s-spanning set of size two are represented by ZMod 2 × ZMod (2*k) and an existential pair a,b.",
+      "dependencies": "The paper locator is arXiv:2406.04045v1 section 4 page 10, with the signed-span definition on page 4 and Theorems 4.2–4.4 on pages 10–11.",
+      "hypotheses": "The source requires positivity and the target explicitly supplies 0 < k and 0 < s, so arithmetic subtraction is used in its nonnegative range.",
+      "nonvacuity": "The existential pair is required to be distinct and to cover every g with bounded integer witnesses, so the statement is not a vacuous arithmetic assertion.",
+      "quantifiers": "The source quantifies positive integers k and s, and the target begins with ∀ (k s : ℕ), 0 < k → 0 < s → before the equivalence.",
+      "scope_and_credit": "This clause is the English source statement by Bajnok and Beatty. It records their original-conjecture credit and the same scope used by the Lean target.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "中文公式与英文公式使用相同的严格小于和非严格小于等于方向，未发生翻译导致的方向反转。",
+      "clause": "statement-zh",
+      "conclusion": "同版 KaTeX 记录的中文题面包含 $G=\\mathbb{Z}_2\\times\\mathbb{Z}_{2k}$、两条低段上界、两条高段区间，以及三处模四同余。十五处行内公式均无警告。",
+      "definitions": "中文题面的乘积群、二元张成集和“当且仅当”关系均由同一 ZMod 目标表达，没有增加或删减对象。",
+      "dependencies": "中文题面取自解码后的发布请求和归档发布响应。两者文本一致，并与冻结 README 的英文锚点及 arXiv v1 第 4 节第 10 页原题逐项对应。",
+      "hypotheses": "中文四个条件保留奇偶、模四、k 的偶性以及所有上下界，假设仍只包含正性。",
+      "nonvacuity": "中文题面仍要求存在恰含两个不同元素的覆盖集，因而与英文命题具有相同的非空见证义务。",
+      "quantifiers": "中文题面对正整数 k、s 作全称陈述。冻结 README 的英文原题与目标中的两个正性条件共同确定了这一量词域。",
+      "scope_and_credit": "中文题面译自 Béla Bajnok 与 W. Kyle Beatty 提出的原始猜想 4.1。冻结 README 的英文原题为本条的逐字引文。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The absolute-value sum is nonnegative and the target's cast to ℤ avoids changing the meaning of the integer inequality.",
+      "clause": "assumptions-en",
+      "conclusion": "The target uses g = x • a + y • b and |x| + |y| ≤ (s : ℤ), which is the exact signed coefficient bound after casting s.",
+      "definitions": "Additive notation, a≠b, g=xa+yb, and |x|+|y|≤s are all present in the frozen assumptions and the existential Lean conjunct.",
+      "dependencies": "The source definition is located in section 2 page 4 and is repeated in the frozen README and publication response.",
+      "hypotheses": "Repeated summands and zero coefficients are explanatory consequences of unrestricted integer coefficients and do not add hypotheses.",
+      "nonvacuity": "For each g the target asks for witnesses x and y, so the definition requires actual coverage of the entire finite group.",
+      "quantifiers": "The English assumptions define the pair for every g in G and quantify integer x,y for each covered element.",
+      "scope_and_credit": "This clause credits the paper's signed-span definition and confirms that the Lean scalar actions express integer multiples in the additive product group.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "绝对值和界是小于等于，目标没有把它误写成严格不等式，也没有遗漏 a、b 的不同性。",
+      "clause": "assumptions-zh",
+      "conclusion": "目标中的 zsmul 表达整数倍，(s : ℤ) 表达自然数上界，因而保持中文定义的方向和域。",
+      "definitions": "中文的加法记号、a≠b、g=xa+yb 和 |x|+|y|≤s 均与英文假设及 Lean 合取项一致。",
+      "dependencies": "中文假设取自解码后的发布请求和归档发布响应，并用同版 KaTeX 记录复核公式。冻结 README 的英文定义锚定论文第 1 和第 4 页的有符号张成定义。",
+      "hypotheses": "重复使用元素和零系数只是整数系数允许的解释，没有偷偷加入生成性、非零性或唯一性条件。",
+      "nonvacuity": "每个 g 都必须得到一对整数见证，故该定义确实约束整个 ZMod 乘积群。",
+      "quantifiers": "中文假设对每个 g 量化整数 x、y，并将有界绝对值和置于同一全称覆盖条件内。",
+      "scope_and_credit": "本条仅核对中文字段的翻译忠实性，命题归属仍是原论文作者而非 TrureTuring 或 Lean4Human。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The fixed declaration's lines 353–359 are the cited statement, and Solution.lean applies it directly with no changed direction or negation.",
+      "clause": "lean-equivalence",
+      "conclusion": "The upstream result declaration has the same parameter order, hypotheses, equivalence, strict lower bounds, and inclusive upper bounds as Target.lean.",
+      "definitions": "The left side has distinct a,b in ZMod 2 × ZMod (2*k), universal g, integer x,y, zsmul, and the absolute-value bound.",
+      "dependencies": "The fixed revision is b253d330cf4d798996da941c53ba792e34f46e40 with local evidence SHA 8c8669ad9a236dcc3908ac4fec82da994b4505c8db55aac6637b9d23a67be63f.",
+      "hypotheses": "The right side uses Odd and Even predicates plus the exact modular and arithmetic assumptions of all four source cases.",
+      "nonvacuity": "The theorem proves the complete positive-k,s proposition, so the prepared solution addresses the whole target rather than a special case.",
+      "quantifiers": "The complete Lean fragment quantifies k and s first, then positivity, then an iff whose left and right sides are both fully present.",
+      "scope_and_credit": "This clause credits the fixed TrureTuring prior solution as a later formal proof while preserving Bajnok and Beatty as original proposers.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "0757dd0b99267eef9776e33ac962bffc55e8e5d7d2dfda15de0ecc4cf8e5f823",
+  "repository": "lean4human/L4H-20261210-001041-32AE-BajnokBeattyOriginalConjecture41",
+  "reviewer_operation": "site-review-uuxEDsKjkEzQJOjYRl3b0ElMYQLSzzDfS7rpJpts4eM",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen README anchors both statement clauses to the complete English conjecture and both assumption clauses to the exact English definition. The Chinese statement and assumptions in the decoded publication request and archived publication response were checked against those anchors, the paper and Target.lean. The equivalence clause spans the statement and definition in the README and the full proposition in Lean. The KaTeX 0.19.1 record matches all 15 statement formulas and all 7 assumption formulas per language, with empty warning lists. The paper gives the signed-span definition on pages 1 and 4 and all four arithmetic alternatives in Conjecture 4.1 on page 10.",
+  "source_digest": "5265c69ef1889ac6c8a47016f9c210a5e2bd0e551664a88c3e2e02b6a08a36cf",
+  "target_id": "proposition"
+}

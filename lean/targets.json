@@ -24,6 +24,30 @@
           "value": "这个猜想刻画了哪些 $k$ 能使 $\\mathbb{Z}_2\\times\\mathbb{Z}_{2k}$ 的某个二元生成集给出直径至多为 $s$ 的无向凯莱图，并具体给出 $s$ 为偶数时接近上界的 $k$ 所须满足的同余条件。"
         }
       },
+      "review": {
+        "boundary_cases": "The strict lower bounds in the third and fourth alternatives and the inclusive upper bounds are retained. Positive s makes s^2-1 and s^2-s nonnegative in the natural-number target.",
+        "correspondence": {
+          "conclusion": "The Lean right side contains odd and even lower regimes plus the two strict upper-strip regimes with inclusive upper bounds.",
+          "correspondence": "The Lean target is the same equivalence after multiplying the paper's half-order inequalities by two, with Nat subtraction guarded by positive s.",
+          "definitions": "The source's signed sum definition is represented by distinct a and b in the product ZMod group and integer coefficients x and y.",
+          "hypotheses": "Both versions quantify over positive natural k and s, and the source's additive group convention and distinctness condition are retained.",
+          "reviewer": "site-review-uuxEDsKjkEzQJOjYRl3b0ElMYQLSzzDfS7rpJpts4eM",
+          "scope": "The review covers the original Conjecture 4.1, its signed-spanning definition, the full Lean target, and the cited upstream theorem.",
+          "source_statement": "The source asks for an if-and-only-if classification of when Z_2 times Z_{2k} has a two-element s-spanning set, with four listed alternatives."
+        },
+        "dependencies": "The source definition on PDF page 4 and Conjecture 4.1 on PDF page 10 are the paper dependencies. The proof cites only the fixed TrureTuring declaration recorded at revision b253d330cf4d798996da941c53ba792e34f46e40.",
+        "domains": "The paper uses positive integers k and s, a finite additively written abelian group, and integer signed coefficients. The target uses ℕ, ZMod 2 × ZMod (2*k), and ℤ exactly for these roles.",
+        "evidence": {
+          "audit_sha256": "82479ec660ee77a8d5dd01223c7bb084dae261049bd219d15f7ea926803dc437",
+          "owner_pull_request": 1,
+          "proposal_sha256": "0757dd0b99267eef9776e33ac962bffc55e8e5d7d2dfda15de0ecc4cf8e5f823"
+        },
+        "nonvacuity": "For each positive k and s the left side asks for an actual distinct pair and witnesses for every g, while the right side is a concrete disjunction of arithmetic conditions.",
+        "preparer": "site-publication-387c99aac805684c2505a1888fda947e063a1163",
+        "reviewer": "site-review-uuxEDsKjkEzQJOjYRl3b0ElMYQLSzzDfS7rpJpts4eM",
+        "source_sha256": "5265c69ef1889ac6c8a47016f9c210a5e2bd0e551664a88c3e2e02b6a08a36cf",
+        "target_digest": "ad6bf4bf274e19a7d1d495b0d252f3516196d931aca5b133960ce4c8fb800e82"
+      },
       "source": {
         "authors": [
           "Béla Bajnok",
@@ -35,7 +59,7 @@
         "revision": "387c99aac805684c2505a1888fda947e063a1163",
         "sha256": "5265c69ef1889ac6c8a47016f9c210a5e2bd0e551664a88c3e2e02b6a08a36cf"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "ad6bf4bf274e19a7d1d495b0d252f3516196d931aca5b133960ce4c8fb800e82"
     }
   }
